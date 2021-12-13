@@ -6,3 +6,4 @@
 ## First time setup - install git
 * [download git](https://git-scm.com/downloads)
 * Follow the [user guide](https://docs.github.com/en/get-started/getting-started-with-git/setting-your-username-in-git)
+* From command-line run: git clone https://github.com/eliyahudev/mannix.git
