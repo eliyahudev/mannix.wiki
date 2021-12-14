@@ -183,5 +183,29 @@ notice that this function does not need memory allocation for the result matrix 
 >     getMatrix_uint8(input_mat, fd, label,-1, 1);
 >     getMatrix_int8(conv_filter, fd_filter, label,-1, 1);
 >     getMatrix_int32(conv_bias, fd_bias, label,-1, 1);
- 
+
+now we can use the fully-connected function:
+>     matrixFCNActivate(input_mat, conv_filter, conv_bias, result_mat, (Allocator_int32*) al, 1);
+
+and finally let's print the results:
+
+>      // print results
+>     printf("printMatrix_int8(input_mat):\n");
+>     printMatrix_uint8(input_mat);
+>     
+>     printf("\n\n");
+>     printf("printMatrix_int8(conv_filter):\n");
+>     printMatrix_int8(conv_filter);
+>     
+>     printf("\n\n");
+>     printf("printMatrix_int32(conv_bias):\n");
+>     printMatrix_int32(conv_bias);
+>
+>     printf("\n\n");
+>     printf("printMatrix_int32(result_mat):\n");
+>     printMatrix_uint8(result_mat);
+>
+>     return 0;
+> }
+
 ## mannix 4dtensor functions
