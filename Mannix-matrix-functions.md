@@ -69,7 +69,7 @@ And finally let's print the results:
 >     printf("printMatrix_int32(result_mat):\n");
 >     printMatrix_int32(result_mat);
 >     return 0;
-> }
+>     }
 
 and the results are:
 >    printMatrix_int8(input_mat):
@@ -107,10 +107,81 @@ As before we define and load data from csv file.
 
 >     #include "../include/cnn_inc.h"
 >
->     int main() {
+>   int main() {
 >         
->         #include "../include/tensor_allocation_setup.h"
->         Matrix_uint8 input_mat[1];
->         Matrix_uint8 result_mat[1];
+>     #include "../include/tensor_allocation_setup.h"
+>     Matrix_uint8 input_mat[1];
+>     Matrix_uint8 result_mat[1];
+>     // C'tor like functions
+>     creatMatrix_uint8(4, 4,  &input_mat[0],   (Allocator_uint8*)  al);
+>     creatMatrix_uint8(2, 2,  &result_mat[0],   (Allocator_uint8*)  al);
+>
+>     // load data from csv
+>     FILE* fd = fopen("../examples/matrix.csv","r");
+>
+>     int label[1]; label[0] = 0; // needed only for matrix with label
+>
+>     getMatrix_uint8(input_mat, fd, label,-1, 1);
+>
+>     // Matrix maxpolling 
+>     // Matrix_uint8* matrixMaxPool(Matrix_uint8* m1, Matrix_uint8* m2, int p_m, int p_n, int stride){
+>     matrixMaxPool(input_mat, result_mat, 2, 2, 2);
+>     
+>     // print results
+>     printf("printMatrix_uint8(input_mat):\n");
+>     printMatrix_uint8(input_mat);
+>     
+>     printf("\n\n");
+>     printf("printMatrix_uint8(result_mat):\n");
+>     printMatrix_uint8(result_mat);
+>
+>     return 0;
+>     }
 
+### Fully-connected function
+The last function: 
+<br>
+Matrix_uint8* matrixFCNActivate(Matrix_uint8* input_matrix, Matrix_int8* weight_matrix, Matrix_int32* bias_vector, Matrix_uint8* result_matrix, Allocator_int32* al, int sc);
+and contains:
+1. input matrix (Matrix_uint8) - in a vector shape (after flattening);
+2. feature matrix (Matrix_int8) ;
+3. bias (integer) - in a vector shape ;
+4. output matrix (Matrix_int32);
+5. data allocator.
+6. scale factor - insted of signed int8 we can re scale the output (for example divided by 2^(7+scale_factor)).
+
+The function is divided to 3 parts:
+1. matrix multiplication.
+2. matrix sum (for bias).
+3. activation.
+
+Let's create again a new example:
+>   #include "../include/cnn_inc.h"
+>
+>   int main() {
+>      
+>     #include "../include/tensor_allocation_setup.h"
+>     Matrix_uint8 input_mat[1];
+>     Matrix_int8 conv_filter[1];
+>     Matrix_int32 conv_bias[1];
+>     Matrix_uint8 result_mat[1];
+>
+>     // C'tor like functions
+>     creatMatrix_uint8(4, 1,  &input_mat[0],   (Allocator_uint8*)  al);
+>     creatMatrix_int8(4, 4,  &conv_filter[0],   (Allocator_int8*)  al);
+>     creatMatrix_int32(4, 1,  &conv_bias[0],   (Allocator_int32*)  al);
+
+notice that this function does not need memory allocation for the result matrix or dimention declaration. Actually, none of the function that we will use for a complete model need.
+
+>     // load data from csv
+>     FILE* fd = fopen("../examples/input_vector.csv","r");
+>     FILE* fd_filter = fopen("../examples/fc_weights.csv","r");
+>     FILE* fd_bias = fopen("../examples/bias_vector.csv","r");
+>
+>     int label[1]; label[0] = 0; // needed only for matrix with label
+>
+>     getMatrix_uint8(input_mat, fd, label,-1, 1);
+>     getMatrix_int8(conv_filter, fd_filter, label,-1, 1);
+>     getMatrix_int32(conv_bias, fd_bias, label,-1, 1);
+ 
 ## mannix 4dtensor functions
